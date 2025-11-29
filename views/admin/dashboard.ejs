@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #FFF1F1;
+            height: 100vh;
+        }
+
+        .dashboard-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #3B0270;
+            color: white;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 55px 0;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #6F00FF;
+            border-left: 3px solid white;
+        }
+
+        .logout-btn {
+            margin: 15px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .stats-card {
+            background: white;
+            color: #3B0270;
+            border-radius: 10px;
+            padding: 20px;
+            height: 100%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border-top: 4px solid #6F00FF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stats-card i {
+            font-size: 2.5rem;
+            color: #6F00FF;
+            margin-bottom: 15px;
+        }
+
+        .stats-card h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .stats-card p {
+            margin: 0;
+            color: #6c757d;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            margin-bottom: px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            font-weight: bold;
+            color: #3B0270;
+            padding: 3px;
+            font-size: 0.75rem;
+        }
+
+        .calendar-dates {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+        }
+
+        .calendar-date {
+            text-align: center;
+            padding: 6px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            aspect-ratio: 1.5;  
+        }
+
+        .calendar-date:hover {
+            background-color: #f0f0f0;
+        }
+
+        .calendar-date.current {
+            background-color: #6F00FF;
+            color: white;
+        }
+
+        .calendar-date.other-month {
+            color: #aaa;
+        }
+
+        .weather-icon {
+            font-size: 2rem;
+            color: #6F00FF;
+            text-align: center;
+            margin: 14px 0;
+        }
+
+        .weather-temp {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 5px 0;
+        }
+
+        .weather-details {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 45px;
+        }
+
+        .weather-detail {
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .weather-detail i {
+            color: #6F00FF;
+            margin-bottom: 2px;
+        }
+
+        .content-row {
+            display: flex;
+            gap: 20px;
+            height: 60%;
+            margin: 0;
+            margin-bottom: 15px;
+        }
+
+        .content-row>div {
+            flex: 1;
+        }
+
+        /* Media Queries untuk Responsivitas */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+                height: auto;
+                overflow-y: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                padding: 10px 0;
+            }
+
+            .sidebar-nav {
+                padding: 20px 0;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 15px;
+                overflow-y: auto;
+            }
+
+            .content-row {
+                flex-direction: column;
+                gap: 15px;
+                height: auto;
+                margin-bottom: 15px;
+            }
+
+            /* Perbaikan untuk statistik cards di mobile */
+            .row.mb-3 {
+                height: auto !important;
+                margin-bottom: 15px !important;
+            }
+
+            .col-md-3.h-100 {
+                height: auto !important;
+                margin-bottom: 15px;
+            }
+
+            .stats-card {
+                padding: 15px;
+                min-height: 120px;
+            }
+
+            /* Perbaikan untuk panel cuaca */
+            .weather-details {
+                padding: 15px 5px;
+            }
+
+            .weather-detail {
+                font-size: 0.9rem;
+            }
+
+            /* Perbaikan untuk kalender */
+            .calendar-date {
+                padding: 4px 0;
+                font-size: 0.7rem;
+            }
+
+            .calendar-days {
+                gap: 1px;
+            }
+
+            .calendar-day {
+                font-size: 0.65rem;
+                padding: 2px;
+            }
+        }
+
+        /* Tambahan untuk layar sangat kecil */
+        @media (max-width: 576px) {
+            .main {
+                padding: 10px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+
+            .stats-card h3 {
+                font-size: 1.5rem;
+            }
+
+            .stats-card i {
+                font-size: 2rem;
+            }
+
+            .weather-temp {
+                font-size: 1.5rem;
+            }
+
+            .weather-icon {
+                font-size: 1.5rem;
+                margin: 10px 0;
+            }
+
+            .weather-details {
+                padding: 10px 0;
+            }
+
+            .panel-header h6 {
+                font-size: 0.9rem;
+            }
+
+            .stats-card p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <p class="navbar-brand fw-bold" style="color: white; font-size: 1.5rem;">
+                    <i class="fas fa-map-marked-alt me-2"></i>Asta Pariwisata
+                </p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="/" class="active"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a>
+                <a href="/kawasan"><i class="fas fa-map-marked-alt me-2"></i>Kawasan</a>
+                <a href="/wisata"><i class="fas fa-mountain me-2"></i>Wisata</a>
+                <a href="/penginapan"><i class="fas fa-hotel me-2"></i>Penginapan</a>
+                <a href="/kuliner"><i class="fas fa-utensils me-2"></i>Kuliner</a>
+            </div>
+            <a href="/auth/logout" class="logout-btn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+        </div>
+
+        <div class="main">
+            <h2>Dashboard Admin</h2>
+
+            <div class="row mb-3" style="height: 30%;">
+                <div class="col-md-3 h-100">
+                    <div class="stats-card text-center">
+                        <i class="fas fa-mountain"></i>
+                        <h3>
+                            <%= stats.totalWisata %>
+                        </h3>
+                        <p>Total Wisata</p>
+                    </div>
+                </div>
+                <div class="col-md-3 h-100">
+                    <div class="stats-card text-center">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>
+                            <%= stats.totalKawasan %>
+                        </h3>
+                        <p>Kawasan</p>
+                    </div>
+                </div>
+                <div class="col-md-3 h-100">
+                    <div class="stats-card text-center">
+                        <i class="fas fa-hotel"></i>
+                        <h3>
+                            <%= stats.totalPenginapan %>
+                        </h3>
+                        <p>Penginapan</p>
+                    </div>
+                </div>
+                <div class="col-md-3 h-100">
+                    <div class="stats-card text-center">
+                        <i class="fas fa-utensils"></i>
+                        <h3>
+                            <%= stats.totalKuliner %>
+                        </h3>
+                        <p>Kuliner</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="content-row">
+                <div>
+                    <div class="panel weather-container">
+                        <div class="panel-header">
+                            <h6>Cuaca Hari Ini</h6>
+                            <i class="fas fa-sync-alt" style="color:#6F00FF;cursor:pointer;" onclick="getWeather()"></i>
+                        </div>
+                        <div id="weather-icon" class="weather-icon"><i class="fas fa-sun"></i></div>
+                        <div id="weather-temp" class="weather-temp">--°C</div>
+                        <p id="weather-desc" class="text-center mb-2" style="font-size:0.85rem;">Loading...</p>
+                        <div class="weather-details">
+                            <div class="weather-detail">
+                                <i class="fas fa-wind"></i>
+                                <div id="weather-wind">--</div>
+                                <small>Angin</small>
+                            </div>
+                            <div class="weather-detail">
+                                <i class="fas fa-tint"></i>
+                                <div id="weather-humidity">--</div>
+                                <small>Kelembapan</small>
+                            </div>
+                            <div class="weather-detail">
+                                <i class="fas fa-compress-alt"></i>
+                                <div id="weather-pressure">--</div>
+                                <small>Tekanan</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="panel calendar-container">
+                        <div class="panel-header">
+                            <h6>Kalender</h6>
+                            <div>
+                                <button class="btn btn-sm btn-outline-secondary" id="prev-month"><i
+                                        class="fas fa-chevron-left"></i></button>
+                                <span id="current-month" class="mx-1" style="font-size:0.8rem;">Nov 2023</span>
+                                <button class="btn btn-sm btn-outline-secondary" id="next-month"><i
+                                        class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="calendar-days">
+                            <div class="calendar-day">M</div>
+                            <div class="calendar-day">S</div>
+                            <div class="calendar-day">S</div>
+                            <div class="calendar-day">R</div>
+                            <div class="calendar-day">K</div>
+                            <div class="calendar-day">J</div>
+                            <div class="calendar-day">S</div>
+                        </div>
+                        <div class="calendar-dates" id="calendar-dates"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="flex: 1;"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // === Calendar Script ===
+        let currentDate = new Date();
+        function renderCalendar(date) {
+            const calendarDates = document.getElementById('calendar-dates');
+            const currentMonthElement = document.getElementById('current-month');
+            calendarDates.innerHTML = '';
+            const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            currentMonthElement.textContent = `${monthNames[date.getMonth()]} ${date.getFullYear()}`;
+            const firstDay = new Date(date.getFullYear(), date.getMonth(), 1);
+            const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDay = firstDay.getDay();
+            const prevMonthLastDay = new Date(date.getFullYear(), date.getMonth(), 0).getDate();
+            for (let i = startingDay - 1; i >= 0; i--) {
+                const dateElement = document.createElement('div');
+                dateElement.className = 'calendar-date other-month';
+                dateElement.textContent = prevMonthLastDay - i;
+                calendarDates.appendChild(dateElement);
+            }
+            const today = new Date();
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dateElement = document.createElement('div');
+                dateElement.className = 'calendar-date';
+                if (date.getFullYear() === today.getFullYear() && date.getMonth() === today.getMonth() && i === today.getDate()) {
+                    dateElement.classList.add('current');
+                }
+                dateElement.textContent = i;
+                calendarDates.appendChild(dateElement);
+            }
+            const totalCells = 42;
+            const remainingCells = totalCells - (startingDay + daysInMonth);
+            for (let i = 1; i <= remainingCells; i++) {
+                const dateElement = document.createElement('div');
+                dateElement.className = 'calendar-date other-month';
+                dateElement.textContent = i;
+                calendarDates.appendChild(dateElement);
+            }
+        }
+        renderCalendar(currentDate);
+        document.getElementById('prev-month').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(currentDate); });
+        document.getElementById('next-month').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(currentDate); });
+
+
+    </script>
+
+    <script>
+        const apiKey = '38154139cd2a4f2e31debb217ed8d230';
+        const city = 'Malang';
+        const units = 'metric';
+
+        async function getWeather() {
+            try {
+                const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=${units}&appid=${apiKey}`);
+                const data = await res.json();
+
+                document.getElementById('weather-temp').textContent = `${Math.round(data.main.temp)}°C`;
+                document.getElementById('weather-desc').textContent = data.weather[0].description;
+                document.getElementById('weather-wind').textContent = `${data.wind.speed} m/s`;
+                document.getElementById('weather-humidity').textContent = `${data.main.humidity}%`;
+                document.getElementById('weather-pressure').textContent = `${data.main.pressure} hPa`;
+
+                const weatherId = data.weather[0].id;
+                let iconClass = 'fa-sun';
+                if (weatherId >= 200 && weatherId < 300) iconClass = 'fa-bolt';
+                else if (weatherId >= 300 && weatherId < 600) iconClass = 'fa-cloud-showers-heavy';
+                else if (weatherId >= 600 && weatherId < 700) iconClass = 'fa-snowflake';
+                else if (weatherId >= 700 && weatherId < 800) iconClass = 'fa-smog';
+                else if (weatherId === 800) iconClass = 'fa-sun';
+                else if (weatherId > 800) iconClass = 'fa-cloud';
+
+                document.getElementById('weather-icon').innerHTML = '<i class="fas ' + iconClass + '"></i>';
+            } catch (err) {
+                console.error('Gagal mengambil data cuaca:', err);
+                document.getElementById('weather-desc').textContent = 'Gagal memuat data cuaca';
+            }
+        }
+
+        getWeather(); // Ambil data saat halaman load
+
+        // Auto-update setiap 10 menit
+        setInterval(getWeather, 600000);
+
+        // Tombol refresh manual
+        document.querySelector('.fa-sync-alt').addEventListener('click', getWeather);
+    </script>
+
+</body>
+
+</html>

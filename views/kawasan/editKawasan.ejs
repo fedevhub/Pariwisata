@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Kawasan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(180deg, #f7eaff, #3B0270);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .form-card {
+            background: #ffffff;
+            width: 600px;
+            border-radius: 25px;
+            padding: 40px 45px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #3B0270;
+            font-weight: bold;
+        }
+
+        label {
+            font-weight: 600;
+            color: #3B0270;
+        }
+
+        .form-control {
+            border-radius: 12px !important;
+            padding: 12px 15px;
+            border: 1.5px solid #3B0270;
+        }
+
+        .btn-submit {
+            background-color: #3B0270;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 18px;
+            width: 100%;
+            color: white;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-top: 5px;
+        }
+
+        .btn-submit:hover {
+            background-color: #7d35d8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-card">
+        <h1>Edit Kawasan</h1>
+
+        <form action="/kawasan/edit/<%= kawasan._id %>" method="POST">
+
+            <div class="mb-3">
+                <label for="namaKawasan" class="form-label">Nama Kawasan</label>
+                <input type="text" id="namaKawasan" name="namaKawasan" class="form-control"
+                    value="<%= kawasan.nama_kawasan %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Wisata</label>
+                <input type="number" class="form-control" name="wisata" value="<%= kawasan.wisata %>">
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Penginapan</label>
+                <input type="number" class="form-control" name="penginapan" value="<%= kawasan.penginapan %>">
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Kuliner</label>
+                <input type="number" class="form-control" name="kuliner" value="<%= kawasan.kuliner %>">
+            </div>
+
+            <div class="mb-3">
+                <label for="namaProvinsi" class="form-label">Provinsi</label>
+                <input type="text" id="namaProvinsi" name="namaProvinsi" class="form-control"
+                    value="<%= kawasan.nama_provinsi %>" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Simpan Perubahan</button>
+        </form>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

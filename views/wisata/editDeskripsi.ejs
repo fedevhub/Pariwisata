@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Deskripsi Wisata</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: linear-gradient(180deg, #f7eaff, #3B0270);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .form-card {
+            background: #ffffff;
+            width: 700px;
+            border-radius: 25px;
+            padding: 40px 45px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 35px;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #3B0270;
+            font-weight: bold;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #3B0270;
+        }
+
+        .form-control,
+        select,
+        textarea {
+            border-radius: 12px !important;
+            padding: 12px 15px;
+            border: 1.5px solid #3B0270;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: #3B0270;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 18px;
+            width: 100%;
+            color: white;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #7d35d8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-card">
+        <h1>Edit Deskripsi Wisata</h1>
+
+        <form action="/wisata/<%= wisata._id %>/deskripsi/edit" method="POST" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label>Nama Wisata</label>
+                <input type="text" class="form-control" name="nama_wisata" value="<%= wisata.nama_wisata || '' %>"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label>Deskripsi Wisata</label>
+                <textarea class="form-control" name="deskripsi" required><%= wisata.deskripsi || '' %></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Jenis Wisata</label>
+                <select class="form-control" name="jenis" required>
+                    <option value="Alam" <%=wisata.jenis==='Alam' ? 'selected' : '' %>>Alam</option>
+                    <option value="Alam" <%=wisata.jenis==='Edukasi' ? 'selected' : '' %>>Edukasi</option>
+                    <option value="Budaya" <%=wisata.jenis==='Budaya' ? 'selected' : '' %>>Budaya</option>
+                    <option value="Sejarah" <%=wisata.jenis==='Sejarah' ? 'selected' : '' %>>Sejarah</option>
+                    <option value="Religi" <%=wisata.jenis==='Religi' ? 'selected' : '' %>>Religi</option>
+                    <option value="Kuliner" <%=wisata.jenis==='Bahari' ? 'selected' : '' %>>Bahari</option>
+                    <option value="Kuliner" <%=wisata.jenis==='Kuliner' ? 'selected' : '' %>>Kuliner</option>
+                    <option value="Rekreasi" <%=wisata.jenis==='Rekreasi' ? 'selected' : '' %>>Rekreasi</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Kawasan</label>
+                <select class="form-control" name="id_kawasan" required>
+                    <% kawasan.forEach(k=> { %>
+                        <option value="<%= k._id %>" <%=wisata.id_kawasan &&
+                            wisata.id_kawasan.toString()===k._id.toString() ? 'selected' : '' %>>
+                            <%= k.nama_kawasan %>
+                        </option>
+                        <% }) %>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Foto Wisata</label>
+                <input type="file" class="form-control" name="foto_wisata" accept="image/*">
+
+                <% if (wisata.foto_wisata) { %>
+                    <img src="/img/<%= wisata.foto_wisata %>" class="img-fluid rounded mt-2"
+                        style="max-height: 140px; border: 2px solid #3B0270;">
+                    <% } %>
+            </div>
+
+            <div class="mb-3">
+                <label>Lokasi / Alamat Wisata</label>
+                <input type="text" class="form-control" name="alamat" value="<%= wisata.alamat || '' %>" required>
+            </div>
+
+            <button type="submit" class="btn btn-submit w-100">Simpan</button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

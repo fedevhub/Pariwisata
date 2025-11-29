@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css">
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.521), rgba(0, 0, 0, 0.521)), url("/img/bg register new.jpg") no-repeat;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        body.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .wrapper {
+            width: 420px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, .2);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+            color: #fff;
+            border-radius: 10px;
+            padding: 30px 40px;
+        }
+
+        .wrapper h1 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .wrapper input.form-control {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, .3);
+            color: white;
+            height: 50px;
+            border-radius: 40px;
+            padding-left: 20px;
+        }
+
+        .wrapper input.form-control::placeholder {
+            color: #eee;
+        }
+
+        .wrapper .btn {
+            height: 45px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .wrapper a {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .wrapper a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper mt-3">
+        <h1>Register</h1>
+
+        <form action="/auth/register" method="POST">
+
+            <div class="mb-3">
+                <label for="nama" class="form-label">Name</label>
+                <input type="text" id="nama" name="nama" class="form-control" placeholder="Masukkan nama" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="Masukkan username"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-control"
+                    placeholder="Masukkan password" required>
+            </div>
+
+            <button type="submit" class="btn btn-light w-100 mt-2">Register</button>
+
+            <p class="text-center mt-3">
+                Already have an account? <a href="/auth/login">Login</a>
+            </p>
+
+        </form>
+    </div>
+
+    <script>
+        // Efek fade-in
+        window.addEventListener("load", () => {
+            document.body.classList.add("loaded");
+        });
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Deskripsi Penginapan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: linear-gradient(180deg, #f7eaff, #3B0270);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .form-card {
+            background: #ffffff;
+            width: 700px;
+            border-radius: 25px;
+            padding: 40px 45px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 35px;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #3B0270;
+            font-weight: bold;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #3B0270;
+        }
+
+        .form-control,
+        select,
+        textarea {
+            border-radius: 12px !important;
+            padding: 12px 15px;
+            border: 1.5px solid #3B0270;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: #3B0270;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 18px;
+            width: 100%;
+            color: white;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #7d35d8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-card">
+        <h1>Edit Deskripsi Penginapan</h1>
+
+        <form action="/penginapan/<%= penginapan._id %>/deskripsi/edit" method="POST" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label>Nama Penginapan</label>
+                <input type="text" class="form-control" name="nama_penginapan"
+                    value="<%= penginapan.nama_penginapan || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Deskripsi Penginapan</label>
+                <textarea class="form-control" name="deskripsi" required><%= penginapan.deskripsi || '' %></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Jumlah Kamar</label>
+                <input type="number" class="form-control" name="kamar" value="<%= penginapan.kamar || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Foto Penginapan</label>
+                <input type="file" class="form-control" name="foto_penginapan" accept="image/*">
+
+                <% if (penginapan.foto_penginapan) { %>
+                    <img src="/img/<%= penginapan.foto_penginapan %>" class="img-fluid rounded mt-2"
+                        style="max-height: 140px; border: 2px solid #3B0270;">
+                    <% } %>
+            </div>
+
+            <div class="mb-3">
+                <label>Alamat Penginapan</label>
+                <input type="text" class="form-control" name="alamat" value="<%= penginapan.alamat || '' %>" required>
+            </div>
+            <button type="submit" class="btn btn-submit w-100">Simpan Perubahan</button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

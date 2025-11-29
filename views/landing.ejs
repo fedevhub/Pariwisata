@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Asta Pariwisata</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2D4CC8;
+            --secondary: #4A6CF7;
+            --accent: #6C8AFF;
+            --light: #F0F4FF;
+            --dark: #1A2A5A;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --text: #1E293B;
+            --text-light: #64748B;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: #FFF1F1;
+            color: var(--text);
+            line-height: 1.7;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: transparent;
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            color: white;
+            cursor: default;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #E9B3FB;
+            transform: translateY(-2px);
+        }
+
+        .navbar-brand:hover {
+            color: white;
+        }
+
+        .navbar-toggler {
+            border-color: white;
+            color: white;
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        .navbar.scrolled {
+            background: #3B0270 !important;
+            box-shadow: 0 2px 8px rgba(59, 2, 112, 0.158);
+        }
+
+        .navbar.scrolled .nav-link,
+        .navbar.scrolled .navbar-brand {
+            color: #ffffff !important;
+        }
+
+        .navbar.scrolled .nav-link:hover {
+            color: #E9B3FB !important;
+        }
+
+        .navbar.scrolled .navbar-toggler {
+            border-color: #ffffff;
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar.scrolled .navbar-toggler-icon {
+            filter: invert(1) !important;
+        }
+
+        /* Navbar items di sebelah kanan */
+        .navbar-nav.right-nav {
+            margin-left: auto;
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-nav.right-nav {
+                margin-left: 0;
+                text-align: left;
+            }
+
+            .navbar-collapse {
+                padding: 15px 0;
+            }
+        }
+
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Background carousel stay behind */
+        #heroCarousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            /* penting! lebih rendah dari gradasi */
+        }
+
+        #heroCarousel .carousel-item {
+            height: 100vh;
+        }
+
+        .hero-bg {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            filter: brightness(60%);
+        }
+
+        /* Lapisan gradasi, konten tetap diam */
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.3));
+            z-index: -1;
+        }
+
+        /* Konten selalu di atas & tidak bergerak */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+
+        #blog {
+            background-color: #3B0270;
+            color: white;
+            text-align: left;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 20px;
+        }
+
+        .title-blog {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: bold;
+            background: linear-gradient(135deg, #E9B3FB, #FFF1F1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-blog {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            margin: 15px 0;
+            text-align: left;
+            padding: 0px 15px 0px 0px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 600px;
+        }
+
+        .btn-hero {
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary-hero {
+            background: #FFF1F1;
+            color: #6F00FF;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+            border: 2px solid #FFF1F1;
+        }
+
+        .btn-outline-hero {
+            background: transparent;
+            border: 2px solid #FFF1F1;
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-outline-hero:hover {
+            background: #FFF1F1;
+            color: #6F00FF;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+        }
+
+        /* Section Styling */
+        .section {
+            background: #f3f4f6;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='%23dcdcdc'><circle cx='3' cy='3' r='2'/></svg>");
+            background-size: 30px 30px;
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+
+        .section-light {
+            background-color: #f3f4f6;
+            background-image: linear-gradient(#eaeaea 1px, transparent 1px),
+                linear-gradient(90deg, #eaeaea 1px, transparent 1px);
+            background-size: 28px 28px;
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+
+
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #3B0270, #6F00FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(135deg, #3B0270, #6F00FF);
+            border-radius: 3px;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 1rem 0;
+            font-size: 1.1rem;
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .feature-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .feature-list li:nth-child(1)::before {
+            content: '1';
+        }
+
+        .feature-list li:nth-child(2)::before {
+            content: '2';
+        }
+
+        .feature-list li:nth-child(3)::before {
+            content: '3';
+        }
+
+        .feature-list li:nth-child(4)::before {
+            content: '4';
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .place-card {
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(240, 244, 255, 0.8);
+            position: relative;
+        }
+
+        .place-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(45, 76, 200, 0.15);
+        }
+
+        .card-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .place-card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #3B0270;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-image {
+            height: 100%;
+            background: linear-gradient(135deg, var(--light), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #3B0270;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .card-location {
+            color: #6F00FF;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-location i {
+            margin-right: 0.5rem;
+            color: #6F00FF;
+        }
+
+        .card-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-label {
+            font-size: 0.75rem;
+            color: #3B0270;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .meta-value {
+            font-weight: 700;
+            color: #6F00FF;
+            font-size: 0.95rem;
+        }
+
+        .btn-card {
+            background: linear-gradient(135deg, #3B0270, #6F00FF);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #6F00FF, #3B0270);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-card:hover,
+        .btn-wa:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #6f00ffb6;
+            color: white;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 500px;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            padding: 14px 20px 14px 50px;
+            border-radius: 50px;
+            border: 2px solid #e2e8f0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            width: 100%;
+        }
+
+        .search-bar:focus {
+            border-color: #3B0270;
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6F00FF;
+            font-size: 1.1rem;
+        }
+
+        /* Offcanvas */
+        .offcanvas {
+            width: 550px !important;
+        }
+
+        .offcanvas-header {
+            background: linear-gradient(135deg, #3B0270, #6F00FF);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .offcanvas-title {
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .offcanvas-body {
+            padding: 1.5rem;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 12px;
+        }
+
+        .detail-section h6 {
+            color: #3B0270;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            border-bottom: 2px solid #3B0270;
+            padding-bottom: 0.5rem;
+        }
+
+        .detail-section p {
+            margin-bottom: 0.75rem;
+            display: flex;
+        }
+
+        .detail-section strong {
+            min-width: 100px;
+            color: #3B0270;
+        }
+
+        footer {
+            padding: 18px;
+            background-color: #3B0270;
+        }
+
+        .text-footer {
+            font-size: 16px;
+            font-weight: 400;
+            color: #FFF1F1;
+            text-align: center;
+        }
+
+        /* Button Lihat Selengkapnya */
+        .btn-show-more {
+            background: transparent;
+            border: 2px solid #3B0270;
+            color: #3B0270;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-show-more:hover {
+            background: #3B0270;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(59, 2, 112, 0.3);
+        }
+
+        .hidden-cards {
+            display: none;
+        }
+
+        .show-more-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 480px) {
+            .text-footer {
+                text-align: center;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+
+            .offcanvas {
+                width: 100% !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .btn-hero {
+                display: block;
+                width: 100%;
+                margin-bottom: 15px;
+                text-decoration: none;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand">
+                <i class="fas fa-map-marked-alt me-2"></i>Asta Pariwisata
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav right-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#wisata">Wisata</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#penginapan">Penginapan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kuliner">Kuliner</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+
+        <!-- Background Carousel -->
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="2500">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="/img/bg-register.jpg" class="hero-bg" alt="">
+                </div>
+                <div class="carousel-item">
+                    <img src="/img/bg1.jpg" class="hero-bg" alt="">
+                </div>
+                <div class="carousel-item">
+                    <img src="/img/bg3.jpg" class="hero-bg" alt="">
+                </div>
+                <div class="carousel-item">
+                    <img src="/img/bg2.jpg" class="hero-bg" alt="">
+                </div>
+                <div class="carousel-item">
+                    <img src="/img/bg4.jpg" class="hero-bg" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-8">
+                    <div class="hero-content fade-in">
+                        <h1 class="hero-title">Temukan Destinasi Terbaik untuk Liburanmu</h1>
+                        <p class="hero-subtitle">
+                            Temukan rekomendasi terbaru yang selalu kami perbarui
+                            untuk memudahkan perencanaan perjalananmu.
+                        </p>
+                        <div class="mt-4">
+                            <a href="#wisata" class="btn btn-hero btn-primary-hero">
+                                <i class="fas fa-compass me-2"></i>Jelajahi Wisata
+                            </a>
+                            <a href="#blog" class="btn btn-hero btn-outline-hero">
+                                <i class="fas fa-arrow-down me-2"></i>Selengkapnya
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section id="blog">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="title-blog text-left">About</h2>
+                    <p class="text-blog text-left">Indonesia merupakan negara kepulauan yang kaya akan destinasi wisata,
+                        mulai dari pegunungan hijau, pantai berpasir
+                        putih, hingga budaya lokal yang unik di setiap daerah. Berbagai pilihan penginapan tersedia
+                        mulai dari homestay
+                        sederhana, villa nyaman hingga hotel berbintang yang menawarkan fasilitas modern dan pemandangan
+                        menakjubkan. Indonesia
+                        juga terkenal dengan kekayaan kuliner yang beragam, mulai dari hidangan tradisional daerah
+                        hingga kuliner modern di
+                        kota-kota besar, menjadikannya tujuan favorit bagi wisatawan lokal maupun mancanegara.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div>
+                        <img src="/img/about.jpg" alt="Blog Image" class="img-fluid rounded"
+                            style="max-height: 430px; width: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WISATA SECTION -->
+    <section id="wisata" class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Wisata Populer</h2>
+            <p class="section-subtitle">Jelajahi tempat menarik di berbagai kawasan.</p>
+
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input id="searchWisata" class="form-control search-bar"
+                    placeholder="Cari wisata (nama, deskripsi, kawasan)..." />
+            </div>
+
+            <div id="wisataGrid" class="cards-grid">
+                <% if (wisata && wisata.length) { %>
+                    <% wisata.forEach(function(item, index){ %>
+                        <div class="place-card fade-in <%= index >= 3 ? 'hidden-cards' : '' %>"
+                            data-id="<%= item._id %>">
+                            <div class="card-image">
+                                <% if (item.foto_wisata) { %>
+                                    <img src="/img/<%= item.foto_wisata %>" alt="<%= item.nama_wisata %>">
+                                    <% } else { %>
+                                        <div class="no-image">
+                                            <i class="fas fa-mountain"></i>
+                                        </div>
+                                        <% } %>
+                                            <div class="card-badge">
+                                                <i class="fas fa-star me-1"></i>
+                                                <%= item.rating || 'N/A' %>
+                                            </div>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="card-title">
+                                    <%= item.nama_wisata %>
+                                </h4>
+                                <div class="card-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <%= item.id_kawasan ? item.id_kawasan.nama_kawasan : '-' %>
+                                </div>
+
+                                <div class="card-meta">
+                                    <div class="meta-item">
+                                        <div class="meta-label">Jenis</div>
+                                        <div class="meta-value">
+                                            <%= item.jenis || '—' %>
+                                        </div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">Rating</div>
+                                        <div class="meta-value">
+                                            <%= item.rating || '—' %>
+                                        </div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">Harga</div>
+                                        <div class="meta-value">
+                                            <%= item.harga ? ('Rp ' + (item.harga).toLocaleString()) : ' —' %>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-card btn-detail" data-id="<%= item._id %>"
+                                        data-nama="<%= item.nama_wisata %>" data-foto="<%= item.foto_wisata %>"
+                                        data-kawasan="<%= item.id_kawasan ? item.id_kawasan.nama_kawasan : '' %>"
+                                        data-deskripsi="<%= item.deskripsi %>" data-alamat="<%= item.alamat %>"
+                                        data-jenis="<%= item.jenis %>" data-type="wisata">
+                                        <i class="fas fa-info-circle me-2"></i> Lihat Detail
+                                    </button>
+                                    <button class="btn btn-wa w-100 mt-2" onclick="openWhatsApp('<%= item.telepon %>')">
+                                        <i class="fab fa-whatsapp me-2"></i> WhatsApp
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                        <% }) %>
+                            <% } else { %>
+                                <div class="col-12 text-center py-5">
+                                    <i class="fas fa-mountain fa-4x text-muted mb-3"></i>
+                                    <h4 class="text-muted">Tidak ada data wisata saat ini</h4>
+                                </div>
+                                <% } %>
+            </div>
+
+            <% if (wisata && wisata.length> 3) { %>
+                <div class="show-more-container">
+                    <button class="btn btn-show-more" id="showMoreWisata">
+                        <i class="fas fa-chevron-down me-2"></i> Lihat Selengkapnya
+                    </button>
+                </div>
+                <% } %>
+        </div>
+    </section>
+
+    <!-- PENGINAPAN SECTION -->
+    <section id="penginapan" class="section">
+        <div class="container">
+            <h2 class="section-title">Penginapan</h2>
+            <p class="section-subtitle">Temukan tempat menginap yang nyaman.</p>
+
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input id="searchPenginapan" class="form-control search-bar"
+                    placeholder="Cari penginapan (nama, deskripsi, kawasan)..." />
+            </div>
+
+            <div id="penginapanGrid" class="cards-grid">
+                <% if (penginapan && penginapan.length) { %>
+                    <% penginapan.forEach(function(p, index){ %>
+                        <div class="place-card fade-in <%= index >= 3 ? 'hidden-cards' : '' %>">
+                            <div class="card-image">
+                                <% if (p.foto_penginapan) { %>
+                                    <img src="/img/<%= p.foto_penginapan %>" alt="<%= p.nama_penginapan %>">
+                                    <% } else { %>
+                                        <div class="no-image">
+                                            <i class="fas fa-hotel"></i>
+                                        </div>
+                                        <% } %>
+                                            <div class="card-badge">
+                                                <i class="fas fa-star me-1"></i>
+                                                <%= p.rating || 'N/A' %>
+                                            </div>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="card-title">
+                                    <%= p.nama_penginapan %>
+                                </h4>
+                                <div class="card-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <%= p.id_kawasan ? p.id_kawasan.nama_kawasan : '-' %>
+                                </div>
+                                <div class="card-meta">
+                                    <div class="meta-item">
+                                        <div class="meta-label">Kamar</div>
+                                        <div class="meta-value">
+                                            <%= p.kamar || '—' %>
+                                        </div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">Rating</div>
+                                        <div class="meta-value">
+                                            <%= p.rating || '—' %>
+                                        </div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">Harga</div>
+                                        <div class="meta-value">
+                                            <%= p.harga ? 'Rp ' + (p.harga).toLocaleString() : '—' %>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-card btn-detail" data-id="<%= p._id %>"
+                                        data-nama="<%= p.nama_penginapan %>" data-foto="<%= p.foto_penginapan %>"
+                                        data-kawasan="<%= p.id_kawasan ? p.id_kawasan.nama_kawasan : '' %>"
+                                        data-deskripsi="<%= p.deskripsi %>" data-alamat="<%= p.alamat %>"
+                                        data-type="penginapan">
+                                        <i class="fas fa-info-circle me-2"></i> Lihat Detail
+                                    </button>
+                                    <button class="btn btn-wa w-100 mt-2" onclick="openWhatsApp('<%= p.telepon %>')">
+                                        <i class="fab fa-whatsapp me-2"></i> WhatsApp
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                        <% }) %>
+                            <% } else { %>
+                                <div class="col-12 text-center py-5">
+                                    <i class="fas fa-hotel fa-4x text-muted mb-3"></i>
+                                    <h4 class="text-muted">Tidak ada data penginapan saat ini</h4>
+                                </div>
+                                <% } %>
+            </div>
+
+            <% if (penginapan && penginapan.length> 3) { %>
+                <div class="show-more-container">
+                    <button class="btn btn-show-more" id="showMorePenginapan">
+                        <i class="fas fa-chevron-down me-2"></i> Lihat Selengkapnya
+                    </button>
+                </div>
+                <% } %>
+        </div>
+    </section>
+
+    <!-- KULINER SECTION -->
+    <section id="kuliner" class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Kuliner</h2>
+            <p class="section-subtitle">Nikmati berbagai kuliner lezat.</p>
+
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input id="searchKuliner" class="form-control search-bar"
+                    placeholder="Cari kuliner (nama, deskripsi, kawasan)..." />
+            </div>
+
+            <div id="kulinerGrid" class="cards-grid">
+                <% if (kuliner && kuliner.length) { %>
+                    <% kuliner.forEach(function(k, index){ %>
+                        <div class="place-card fade-in <%= index >= 3 ? 'hidden-cards' : '' %>">
+                            <div class="card-image">
+                                <% if (k.foto_kuliner) { %>
+                                    <img src="/img/<%= k.foto_kuliner %>" alt="<%= k.nama_kuliner %>">
+                                    <% } else { %>
+                                        <div class="no-image">
+                                            <i class="fas fa-utensils"></i>
+                                        </div>
+                                        <% } %>
+                                            <div class="card-badge">
+                                                <i class="fas fa-star me-1"></i>
+                                                <%= k.rating || 'N/A' %>
+                                            </div>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="card-title">
+                                    <%= k.nama_kuliner %>
+                                </h4>
+                                <div class="card-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <%= k.id_kawasan ? k.id_kawasan.nama_kawasan : '-' %>
+                                </div>
+                                <div class="card-meta">
+                                    <div class="meta-item">
+                                        <div class="meta-label">Jenis</div>
+                                        <div class="meta-value">
+                                            <%= k.jenis || '—' %>
+                                        </div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">Rating</div>
+                                        <div class="meta-value">
+                                            <%= k.rating || '—' %>
+                                        </div>
+                                    </div>
+                                    <div class="meta-item">
+                                        <div class="meta-label">Kapasitas</div>
+                                        <div class="meta-value">
+                                            <%= k.kapasitas || '—' %>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-card btn-detail" data-id="<%= k._id %>"
+                                        data-nama="<%= k.nama_kuliner %>" data-foto="<%= k.foto_kuliner %>"
+                                        data-kawasan="<%= k.id_kawasan ? k.id_kawasan.nama_kawasan : '' %>"
+                                        data-deskripsi="<%= k.deskripsi %>" data-alamat="<%= k.alamat %>"
+                                        data-jenis="<%= k.jenis %>" data-type="kuliner">
+                                        <i class="fas fa-info-circle me-2"></i> Lihat Detail
+                                    </button>
+                                    <button class="btn btn-wa w-100 mt-2" onclick="openWhatsApp('<%= k.telepon %>')">
+                                        <i class="fab fa-whatsapp me-2"></i> WhatsApp
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                        <% }) %>
+                            <% } else { %>
+                                <div class="col-12 text-center py-5">
+                                    <i class="fas fa-utensils fa-4x text-muted mb-3"></i>
+                                    <h4 class="text-muted">Tidak ada data kuliner saat ini</h4>
+                                </div>
+                                <% } %>
+            </div>
+
+            <% if (kuliner && kuliner.length> 3) { %>
+                <div class="show-more-container">
+                    <button class="btn btn-show-more" id="showMoreKuliner">
+                        <i class="fas fa-chevron-down me-2"></i> Lihat Selengkapnya
+                    </button>
+                </div>
+                <% } %>
+        </div>
+    </section>
+
+    <!-- Offcanvas Detail -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="detailOffcanvas" aria-labelledby="dcLabel">
+        <div class="offcanvas-header">
+            <h5 id="dcLabel" class="offcanvas-title">Detail</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <img id="dcImage" src="" class="detail-image" alt="gambar">
+            <div class="detail-section">
+                <h6>Informasi Dasar</h6>
+                <p><strong>Nama: </strong><span id="dcNama"></span></p>
+                <p id="dcJenisContainer" style="display: none;"><strong>Jenis: </strong><span id="dcJenis"></span></p>
+            </div>
+            <div class="detail-section">
+                <h6>Deskripsi</h6>
+                <p id="dcDeskripsi" class="text-muted" style="white-space: pre-line;">Belum ada deskripsi</p>
+            </div>
+            <div class="detail-section">
+                <h6>Alamat</h6>
+                <p id="dcAlamat" class="text-muted">Belum ada alamat</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="text-footer">
+                    © 2025 Asta Pariwisata. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize offcanvas
+        const offcanvasEl = document.getElementById('detailOffcanvas');
+        const bsOff = new bootstrap.Offcanvas(offcanvasEl);
+
+        // Function to open detail from dataset
+        function openDetailFromDataset(btn) {
+            const d = btn.dataset;
+            const type = d.type;
+
+            document.getElementById('dcLabel').textContent = d.nama || 'Detail';
+            document.getElementById('dcNama').textContent = d.nama || '-';
+            document.getElementById('dcDeskripsi').textContent = d.deskripsi || 'Belum ada deskripsi';
+            document.getElementById('dcAlamat').textContent = d.alamat || 'Belum ada alamat';
+
+            // Tampilkan field Jenis hanya untuk Wisata dan Kuliner
+            const jenisContainer = document.getElementById('dcJenisContainer');
+            const jenisValue = document.getElementById('dcJenis');
+
+            if ((type === 'wisata' || type === 'kuliner') && d.jenis && d.jenis !== '—' && d.jenis !== 'null') {
+                jenisValue.textContent = d.jenis || '-';
+                jenisContainer.style.display = 'flex';
+            } else {
+                jenisContainer.style.display = 'none';
+            }
+
+            const img = document.getElementById('dcImage');
+            if (d.foto && d.foto !== 'null' && d.foto !== '') {
+                img.src = '/img/' + d.foto;
+                img.style.display = 'block';
+            } else {
+                img.style.display = 'none';
+            }
+
+            bsOff.show();
+        }
+
+        // Add event listeners to all detail buttons
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.btn-detail').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    openDetailFromDataset(this);
+                });
+            });
+
+            // SEARCH WISATA
+            const search = document.getElementById('searchWisata');
+            if (search) {
+                search.addEventListener('input', function (e) {
+                    const q = e.target.value.toLowerCase().trim();
+                    document.querySelectorAll('#wisataGrid .place-card').forEach(card => {
+                        const text = card.textContent.toLowerCase();
+                        card.style.display = text.includes(q) ? '' : 'none';
+                    });
+                });
+            }
+
+            // SEARCH PENGINAPAN
+            const search1 = document.getElementById('searchPenginapan');
+            if (search1) {
+                search1.addEventListener('input', function (e) {
+                    const q = e.target.value.toLowerCase().trim();
+                    document.querySelectorAll('#penginapanGrid .place-card').forEach(card => {
+                        const text = card.textContent.toLowerCase();
+                        card.style.display = text.includes(q) ? '' : 'none';
+                    });
+                });
+            }
+
+            // SEARCH KULINER
+            const search2 = document.getElementById('searchKuliner');
+            if (search2) {
+                search2.addEventListener('input', function (e) {
+                    const q = e.target.value.toLowerCase().trim();
+                    document.querySelectorAll('#kulinerGrid .place-card').forEach(card => {
+                        const text = card.textContent.toLowerCase();
+                        card.style.display = text.includes(q) ? '' : 'none';
+                    });
+                });
+            }
+
+            // hero next = scroll to about
+            const heroNext = document.getElementById('heroNext');
+            heroNext && heroNext.addEventListener('click', () => {
+                document.querySelector('#wisata').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function () {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.padding = '0.5rem 0';
+                    navbar.style.boxShadow = '0 4px 20px rgba(45, 76, 200, 0.15)';
+                } else {
+                    navbar.style.padding = '1rem 0';
+                    navbar.style.boxShadow = '0 2px 30px rgba(45, 76, 200, 0.1)';
+                }
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Function untuk menampilkan card tersembunyi
+            function showMoreCards(sectionId, buttonId) {
+                const button = document.getElementById(buttonId);
+                if (button) {
+                    button.addEventListener('click', function () {
+                        const hiddenCards = document.querySelectorAll(`#${sectionId} .hidden-cards`);
+                        hiddenCards.forEach(card => {
+                            card.style.display = 'block';
+                            card.classList.remove('hidden-cards');
+                        });
+                        button.style.display = 'none';
+                    });
+                }
+            }
+
+            // Inisialisasi tombol "Lihat Selengkapnya" untuk setiap section
+            showMoreCards('wisataGrid', 'showMoreWisata');
+            showMoreCards('penginapanGrid', 'showMorePenginapan');
+            showMoreCards('kulinerGrid', 'showMoreKuliner');
+        });
+
+        // WhatsApp function
+        function openWhatsApp(number) {
+            if (!number) {
+                alert("Nomor WhatsApp belum tersedia.");
+                return;
+            }
+            window.open(`https://wa.me/${number}`, "_blank");
+        }
+    </script>
+
+    <script>
+        const nav = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>

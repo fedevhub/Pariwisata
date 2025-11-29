@@ -1,0 +1,53 @@
+<div class="modal-header">
+    <h5 class="modal-title">
+        <%= data.nama_wisata %>
+    </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+    <!-- FOTO -->
+    <div class="text-center mb-3">
+        <% if(data.foto_wisata){ %>
+            <img src="/img/<%= data.foto_wisata %>" style="width:100%; border-radius:15px;">
+            <% } else { %>
+                <div class="text-secondary">Tidak ada foto.</div>
+                <% } %>
+    </div>
+
+    <!-- DESKRIPSI -->
+    <h6 class="fw-bold">Deskripsi Wisata</h6>
+    <p>
+        <%= data.deskripsi || "Belum ada deskripsi." %>
+    </p>
+
+    <hr>
+
+    <!-- KAWASAN -->
+    <h6 class="fw-bold">Kawasan</h6>
+    <p>
+        <%= data.id_kawasan ? data.id_kawasan.nama_kawasan : "-" %>
+    </p>
+    <hr>
+
+    <!-- ALAMAT -->
+    <h6 class="fw-bold">Alamat</h6>
+    <p>
+        <%= data.alamat_wisata || "-" %>
+    </p>
+    <hr>
+    <h6 class="fw-bold">Telepon</h6>
+    <p>
+        <%= data.telepon_wisata || "-" %>
+    </p>
+    <hr>
+</div>
+
+<div class="modal-footer">
+    <a href="/wisata/<%= data._id %>/deskripsi/edit" class="btn btn-primary">
+        <i class="fa-solid fa-pen-to-square"></i> Edit
+    </a>
+
+    <button class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+</div>
